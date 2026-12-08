@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Клуб будущего</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            max-width: 850px;
+            margin: 30px auto;
+            padding: 0 15px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid rgb(180, 180, 180);
+            padding: 8px 12px;
+            text-align: left;
+        }
+        th {
+            background-color: rgb(230, 238, 250);
+        }
+    </style>
+</head>
+<body>
+    <h1>Клуб будущего</h1>
+    <p>Выбирай движ и записывайся, пока места ещё остались</p>
+
+    <table>
+        <tr>
+            <th>№</th>
+            <th>Название мероприятия</th>
+            <th>Направление</th>
+            <th>Свободные места</th>
+            <th>Статус</th>
+        </tr>
+        {% for event in events %}
+        <tr>
+            <td>{{ event["id"] }}</td>
+            <td>{{ event["title"] }}</td>
+            <td>{{ event["direction"] }}</td>
+            <td>{{ event["seats"] }}</td>
+            <td>{{ event["status"] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
